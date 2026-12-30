@@ -343,23 +343,29 @@ opacity:0;transform:translateY(8px) scale(.96);filter:blur(5px);
 .begin-block{display:flex;flex-direction:column;align-items:center;width:100%}
 .begin-block .kicker{font-family:var(--ar);font-size:25px;font-weight:700;color:#f8f2e6;letter-spacing:0;text-shadow:0 0 26px rgba(255,214,160,.2)}
 .begin-sub{margin:12px 0 0;font-size:12.5px;color:rgba(246,239,226,.5)}
-.ring-wrap{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:26px auto 0;display:grid;place-items:center}
-.ring-line{position:absolute;inset:9%;border-radius:50%;border:1px solid rgba(226,196,146,.22);box-shadow:inset 0 0 44px rgba(226,170,110,.10), 0 0 30px rgba(226,170,110,.06)}
+.ring-wrap{position:relative;width:min(72vw,272px);aspect-ratio:1;margin:24px auto 0;display:grid;place-items:center}
+.ring-line{position:absolute;inset:6%;border-radius:50%;border:1px solid rgba(226,196,146,.22);box-shadow:inset 0 0 44px rgba(226,170,110,.10), 0 0 30px rgba(226,170,110,.06)}
 .ring-line::after{content:"";position:absolute;inset:-9%;border-radius:50%;border:1px solid rgba(226,196,146,.09)}
-.ring-core{display:flex;flex-direction:column;align-items:center;line-height:1}
-.ring-core b{font-family:var(--lat);font-size:60px;font-weight:700;color:#fdf4e2;letter-spacing:.01em;text-shadow:0 0 34px rgba(255,206,150,.35)}
+.ring-core{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;
+  width:57%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 40% 32%, rgba(74,52,32,.55), rgba(20,14,10,.9) 62%, rgba(10,7,5,.95));
+  border:1px solid rgba(232,203,155,.4);
+  box-shadow:0 18px 44px -22px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,244,218,.16), inset 0 0 40px rgba(255,196,130,.08);
+}
+.ring-core b{font-family:var(--lat);font-size:46px;font-weight:700;color:#fdf4e2;letter-spacing:.01em;text-shadow:0 0 34px rgba(255,206,150,.35)}
 .ring-core span{margin-top:10px;font-size:12.5px;color:rgba(246,239,226,.5)}
 .bub{
-  position:absolute;width:82px;height:82px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  position:absolute;width:70px;height:70px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   background:radial-gradient(circle at 34% 28%, rgba(96,68,42,.55), rgba(28,20,14,.86) 62%, rgba(14,10,8,.92));
   border:1px solid rgba(226,196,146,.28);
   box-shadow:0 14px 30px -16px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,244,218,.16);
 }
-.bub b{font-family:var(--lat);font-size:21px;font-weight:700;color:#fdf4e2;line-height:1}
+.bub b{font-family:var(--lat);font-size:19px;font-weight:700;color:#fdf4e2;line-height:1}
 .bub span{font-size:9.5px;color:rgba(246,239,226,.48)}
-.bub.b1{top:2%;left:2%}
-.bub.b2{top:2%;right:2%}
-.bub.b3{bottom:0;left:50%;transform:translateX(-50%)}
+.bub.b1{top:-2%;left:-1%}
+.bub.b2{top:-2%;right:-1%}
+.bub.b3{bottom:-2%;left:50%;transform:translateX(-50%)}
 .begin-line{margin:24px 0 0;font-size:14px;color:rgba(246,239,226,.62)}
 .begin-line b{color:rgba(238,208,164,.92);font-weight:700}
 
@@ -399,8 +405,8 @@ opacity:0;transform:translateY(8px) scale(.96);filter:blur(5px);
   box-shadow:0 30px 70px -42px rgba(0,0,0,.95), 0 0 54px -18px rgba(226,196,146,.16), inset 0 1px 0 rgba(255,246,222,.26), inset 0 0 0 1px rgba(255,240,214,.05), inset 0 0 60px -10px rgba(255,214,160,.05), inset 0 -1px 0 rgba(0,0,0,.45);
   overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(180deg,#000 0,#000 86%,rgba(0,0,0,.15) 100%);
-  mask-image:linear-gradient(180deg,#000 0,#000 86%,rgba(0,0,0,.15) 100%);
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.1) 0,#000 4%,#000 86%,rgba(0,0,0,.15) 100%);
+  mask-image:linear-gradient(180deg,rgba(0,0,0,.1) 0,#000 4%,#000 86%,rgba(0,0,0,.15) 100%);
 }
 .card::-webkit-scrollbar{display:none}
 .card .tag-draft{margin-bottom:20px}
@@ -418,6 +424,8 @@ html.js .card p{
 }
 html.js .card p.in{opacity:1;transform:none}
 .card p .ph{border-bottom-style:dotted}
+.sign-heart{display:flex;justify-content:center;margin:16px 0 0}
+.sign-heart svg{width:21px;height:21px;color:#e6bf85;filter:drop-shadow(0 0 12px rgba(230,180,120,.5))}
 .card p.sign{font-size:15px;font-weight:700;color:rgba(232,201,154,.9);text-align:left;padding-top:8px;margin:4px 0 0;opacity:1}
 .msg-foot{width:100%;display:flex;justify-content:center;padding-top:24px}
 
@@ -428,13 +436,14 @@ html.js .card p.in{opacity:1;transform:none}
 .const{width:100%;height:100%;overflow:visible;display:block}
 .const .link{
   fill:none;stroke:url(#lineGold);stroke-width:.65;stroke-linecap:round;
-  stroke-dasharray:1;stroke-dashoffset:1;opacity:.24;
-  transition:stroke-dashoffset 3s var(--ease) .2s, opacity 1.6s var(--ease);
+  stroke-dasharray:1;stroke-dashoffset:1;opacity:0;
+  transition:stroke-dashoffset .6s var(--ease) calc(var(--i,0) * .3s), opacity .7s var(--ease) calc(var(--i,0) * .3s);
 }
 .const .link.faint{opacity:.2;stroke-width:.75}
-.screen.is-active .const .link{stroke-dashoffset:0}
+.screen.is-active .const .link{stroke-dashoffset:0;opacity:.24}
 .const .neb{opacity:.95}
-.const .star{cursor:pointer}
+.const .star{cursor:pointer;opacity:0;transition:opacity .55s var(--ease) calc(var(--i,0) * .24s + .1s)}
+.screen.is-active .const .star{opacity:1}
 .const .star .core{
   fill:#fbf0d8;transform-box:fill-box;transform-origin:center;
   transition:transform .5s var(--ease), fill .5s;
@@ -458,7 +467,7 @@ html.js .card p.in{opacity:1;transform:none}
 #s5{justify-content:center;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 .player{display:flex;flex-direction:column;align-items:center;width:100%;gap:0}
 .disc{
-  position:relative;width:min(70vw,250px);aspect-ratio:1;border-radius:50%;margin:22px 0 24px;
+  position:relative;width:min(86vw,330px);aspect-ratio:1;border-radius:50%;margin:16px 0 18px;
   transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   transform-style:preserve-3d;will-change:transform;
   transition:transform .35s var(--ease-soft);
@@ -478,7 +487,7 @@ html.js .card p.in{opacity:1;transform:none}
   position:absolute;inset:0;border-radius:50%;
   background:
     radial-gradient(closest-side, rgba(24,13,4,.14) 0 62.5%, rgba(24,13,4,0) 67%, rgba(255,244,222,.22) 72%, rgba(24,13,4,0) 80%, rgba(24,13,4,.26) 100%),
-    conic-gradient(from 200deg,#f6e3bd,#c99a54 12%,#f7e8c8 24%,#a9762f 36%,#e8c48c 48%,#b07f3a 60%,#f8ebcd 72%,#a9762f 86%,#f6e3bd);
+    conic-gradient(from 200deg,#e9c98d,#b9832f 12%,#f3dcaa 24%,#94601f 36%,#dcb072 48%,#9d6a26 60%,#f0d8a4 72%,#94601f 86%,#e9c98d);
   -webkit-mask:radial-gradient(closest-side,transparent 0 62%,#000 62.6%);
   mask:radial-gradient(closest-side,transparent 0 62%,#000 62.6%);
 }
@@ -502,7 +511,7 @@ html.js .card p.in{opacity:1;transform:none}
 }
 .disc .moon{
   position:absolute;inset:19.5%;border-radius:50%;overflow:hidden;
-  background:radial-gradient(circle at 32% 26%, #fdf8ea 0%, #e9dabd 24%, #c2b496 52%, #857b66 77%, #4e4738 100%);
+  background:radial-gradient(circle at 32% 26%, #f4efdf 0%, #ded0b2 22%, #b3a68b 50%, #7c7360 76%, #443f33 100%);
   box-shadow:inset -9px -7px 18px rgba(14,9,4,.44), inset 7px 6px 16px rgba(255,250,236,.26), 0 0 14px rgba(0,0,0,.35);
 }
 .disc .tex{
@@ -690,6 +699,9 @@ html.js .card p.in{opacity:1;transform:none}
       <p>ووعد مني: مهما اتخانقنا، ومهما بعدنا بكلام، هرجعلك. وأنا عارف إنك هترجعيلي.</p>
       <p>كل سنة وإنتي معايا. وكل سنة وإنتي بخير. وكل سنة وإنتي أحلى.</p>
       <p class="sign">يوسف</p>
+      <div class="sign-heart" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor"/></svg>
+      </div>
     </div>
 
     <div class="msg-foot reveal" style="--d:.5s">
@@ -715,69 +727,78 @@ html.js .card p.in{opacity:1;transform:none}
           <radialGradient id="nebula"><stop offset="0" stop-color="#e8b97c" stop-opacity=".14"/><stop offset=".55" stop-color="#a97b58" stop-opacity=".05"/><stop offset="1" stop-color="#8a6a4a" stop-opacity="0"/></radialGradient>
         </defs>
         <ellipse class="neb" cx="150" cy="152" rx="98" ry="90" fill="url(#nebula)"/>
-        <path class="link" pathLength="1" d="M150.5 117.1 L163.1 92.6 L212.6 78.6 L243.9 120.6 L215.9 178.2 L151.8 246.3 L86.3 176.8 L54.2 121.5 L85.9 75.6 L137.1 92.3 Z"/>
-        <g class="star" data-word="«رانوشتي»" transform="translate(150.5 117.1)" tabindex="0" role="button" aria-label="نجمة 1">
+        <path class="link" pathLength="1" style="--i:0" d="M150.5 117.1 L163.1 92.6"/>
+        <path class="link" pathLength="1" style="--i:1" d="M163.1 92.6 L212.6 78.6"/>
+        <path class="link" pathLength="1" style="--i:2" d="M212.6 78.6 L243.9 120.6"/>
+        <path class="link" pathLength="1" style="--i:3" d="M243.9 120.6 L215.9 178.2"/>
+        <path class="link" pathLength="1" style="--i:4" d="M215.9 178.2 L151.8 246.3"/>
+        <path class="link" pathLength="1" style="--i:5" d="M151.8 246.3 L86.3 176.8"/>
+        <path class="link" pathLength="1" style="--i:6" d="M86.3 176.8 L54.2 121.5"/>
+        <path class="link" pathLength="1" style="--i:7" d="M54.2 121.5 L85.9 75.6"/>
+        <path class="link" pathLength="1" style="--i:8" d="M85.9 75.6 L137.1 92.3"/>
+        <path class="link" pathLength="1" style="--i:9" d="M137.1 92.3 L150.5 117.1"/>
+        <g class="star" style="--i:0" data-word="«رانوشتي»" transform="translate(150.5 117.1)" tabindex="0" role="button" aria-label="نجمة 1">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
           <circle class="core" r="1.3"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-0.3" y="23.0">رانوشتي</text>
         </g>
-        <g class="star" data-word="«كتكوته»" transform="translate(163.1 92.6)" tabindex="0" role="button" aria-label="نجمة 2">
+        <g class="star" style="--i:1" data-word="«كتكوته»" transform="translate(163.1 92.6)" tabindex="0" role="button" aria-label="نجمة 2">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
           <circle class="core" r="0.85"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-4.1" y="22.6">كتكوته</text>
         </g>
-        <g class="star bright" data-word="«يولا»" transform="translate(212.6 78.6)" tabindex="0" role="button" aria-label="نجمة 3">
+        <g class="star bright" style="--i:2" data-word="«يولا»" transform="translate(212.6 78.6)" tabindex="0" role="button" aria-label="نجمة 3">
           <circle class="halo" r="10" fill="url(#glowGold)"/>
           <circle class="core" r="1.9"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-12.3" y="18.5">يولا</text>
         </g>
-        <g class="star" data-word="«روحي»" transform="translate(243.9 120.6)" tabindex="0" role="button" aria-label="نجمة 4">
+        <g class="star" style="--i:3" data-word="«روحي»" transform="translate(243.9 120.6)" tabindex="0" role="button" aria-label="نجمة 4">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
           <circle class="core" r="1.0"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-18.0" y="10.0">روحي</text>
         </g>
-        <g class="star" data-word="«قمر»" transform="translate(215.9 178.2)" tabindex="0" role="button" aria-label="نجمة 5">
+        <g class="star" style="--i:4" data-word="«قمر»" transform="translate(215.9 178.2)" tabindex="0" role="button" aria-label="نجمة 5">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
           <circle class="core" r="0.75"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-17.7" y="-3.0">قمر</text>
         </g>
-        <g class="star" data-word="«سوا»" transform="translate(151.8 246.3)" tabindex="0" role="button" aria-label="نجمة 6">
+        <g class="star" style="--i:5" data-word="«سوا»" transform="translate(151.8 246.3)" tabindex="0" role="button" aria-label="نجمة 6">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
           <circle class="core" r="1.5"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-0.4" y="-15.0">سوا</text>
         </g>
-        <g class="star" data-word="«أمان»" transform="translate(86.3 176.8)" tabindex="0" role="button" aria-label="نجمة 7">
+        <g class="star" style="--i:6" data-word="«أمان»" transform="translate(86.3 176.8)" tabindex="0" role="button" aria-label="نجمة 7">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
           <circle class="core" r="0.9"/>
           <circle class="hit" r="15"/>
           <text class="w" x="17.7" y="-2.9">أمان</text>
         </g>
-        <g class="star bright" data-word="«دايمًا»" transform="translate(54.2 121.5)" tabindex="0" role="button" aria-label="نجمة 8">
+        <g class="star bright" style="--i:7" data-word="«دايمًا»" transform="translate(54.2 121.5)" tabindex="0" role="button" aria-label="نجمة 8">
           <circle class="halo" r="10" fill="url(#glowGold)"/>
           <circle class="core" r="1.7"/>
           <circle class="hit" r="15"/>
           <text class="w" x="18.1" y="9.8">دايمًا</text>
         </g>
-        <g class="star" transform="translate(85.9 75.6)">
+        <g class="star" style="--i:8" transform="translate(85.9 75.6)">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
           <circle class="core" r="1.0"/>
           <circle class="hit" r="15"/>
         </g>
-        <g class="star" transform="translate(137.1 92.3)">
+        <g class="star" style="--i:9" transform="translate(137.1 92.3)">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
           <circle class="core" r="0.8"/>
           <circle class="hit" r="15"/>
         </g>
-        <g class="star deco" transform="translate(197.0 138.0)" aria-hidden="true">
+        <g class="star deco" style="--i:9.4" transform="translate(197.0 138.0)" aria-hidden="true">
           <circle class="core" r="0.7"/>
         </g>
-        <g class="star deco" transform="translate(104.0 132.0)" aria-hidden="true">
+        <g class="star deco" style="--i:9.4" transform="translate(104.0 132.0)" aria-hidden="true">
           <circle class="core" r="0.7"/>
         </g>
       </svg>
