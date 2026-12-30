@@ -435,12 +435,12 @@ html.js .card p.in{opacity:1;transform:none}
 .const-wrap{position:relative;width:min(92vw,368px);aspect-ratio:248/212;margin:2.6vh auto 0;flex:none}
 .const{width:100%;height:100%;overflow:visible;display:block}
 .const .link{
-  fill:none;stroke:url(#lineGold);stroke-width:.65;stroke-linecap:round;
+  fill:none;stroke:url(#lineGold);stroke-width:.8;stroke-linecap:round;
   stroke-dasharray:1;stroke-dashoffset:1;opacity:0;
   transition:stroke-dashoffset .6s var(--ease) calc(var(--i,0) * .3s), opacity .7s var(--ease) calc(var(--i,0) * .3s);
 }
 .const .link.faint{opacity:.2;stroke-width:.75}
-.screen.is-active .const .link{stroke-dashoffset:0;opacity:.24}
+.screen.is-active .const .link{stroke-dashoffset:0;opacity:.4}
 .const .neb{opacity:.95}
 .const .star{cursor:pointer;opacity:0;transition:opacity .55s var(--ease) calc(var(--i,0) * .24s + .1s)}
 .screen.is-active .const .star{opacity:1}
@@ -448,17 +448,29 @@ html.js .card p.in{opacity:1;transform:none}
   fill:#fbf0d8;transform-box:fill-box;transform-origin:center;
   transition:transform .5s var(--ease), fill .5s;
 }
-.const .star .halo{opacity:.1;transition:opacity .7s var(--ease)}
-.const .star.bright .halo{opacity:.3}
+.const .star .halo{opacity:.22;transition:opacity .7s var(--ease)}
+.const .star.bright .halo{opacity:.45}
 .const .star .hit{fill:transparent}
+.const .star .spike{
+  fill:#fff6e4;opacity:0;transform:scale(var(--k,1));
+  transform-box:fill-box;transform-origin:center;
+  transition:opacity .6s var(--ease), transform .5s var(--ease);
+}
+.screen.is-active .const .star .spike{opacity:.95}
+.const .star.is-on .spike{opacity:1;transform:scale(calc(var(--k,1) * 1.5))}
 .const .star .w{
-  font-family:var(--ar);font-size:11.5px;text-anchor:middle;
-  fill:rgba(247,232,206,0);transition:fill .6s var(--ease);
+  font-family:var(--ar);font-size:13px;font-weight:700;text-anchor:middle;
+  stroke:rgba(4,3,2,.75);stroke-width:2.6px;paint-order:stroke fill;
+  fill:rgba(247,232,206,0);transition:fill .7s var(--ease);
   pointer-events:none;
+}
+.screen.is-active .const .star .w{
+  fill:rgba(250,238,218,.94);
+  transition-delay:calc(var(--i,0) * .24s + .5s);
 }
 .const .star.is-on .w{fill:rgba(248,236,214,.96)}
 .const .star.is-on .core{transform:scale(1.4);fill:#fffaf0;filter:drop-shadow(0 0 4px rgba(255,232,190,.95))}
-.const .star.is-on .halo{opacity:.8}
+.const .star.is-on .halo{opacity:.9}
 .const .core-glow{opacity:0;transition:opacity 2.4s var(--ease) .8s}
 .screen.is-active .const .core-glow{opacity:1}
 .const-foot{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;padding-top:26px}
@@ -739,67 +751,67 @@ html.js .card p.in{opacity:1;transform:none}
         <path class="link" pathLength="1" style="--i:9" d="M137.1 92.3 L150.5 117.1"/>
         <g class="star" style="--i:0" data-word="«رانوشتي»" transform="translate(150.5 117.1)" tabindex="0" role="button" aria-label="نجمة 1">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
-          <circle class="core" r="1.3"/>
+          <path class="spike" style="--k:0.81" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="1.3"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-0.3" y="23.0">رانوشتي</text>
         </g>
         <g class="star" style="--i:1" data-word="«كتكوته»" transform="translate(163.1 92.6)" tabindex="0" role="button" aria-label="نجمة 2">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
-          <circle class="core" r="0.85"/>
+          <path class="spike" style="--k:0.53" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="0.85"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-4.1" y="22.6">كتكوته</text>
         </g>
         <g class="star bright" style="--i:2" data-word="«يولا»" transform="translate(212.6 78.6)" tabindex="0" role="button" aria-label="نجمة 3">
           <circle class="halo" r="10" fill="url(#glowGold)"/>
-          <circle class="core" r="1.9"/>
+          <path class="spike" style="--k:1.18" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="1.9"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-12.3" y="18.5">يولا</text>
         </g>
         <g class="star" style="--i:3" data-word="«روحي»" transform="translate(243.9 120.6)" tabindex="0" role="button" aria-label="نجمة 4">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
-          <circle class="core" r="1.0"/>
+          <path class="spike" style="--k:0.62" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="1.0"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-18.0" y="10.0">روحي</text>
         </g>
         <g class="star" style="--i:4" data-word="«قمر»" transform="translate(215.9 178.2)" tabindex="0" role="button" aria-label="نجمة 5">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
-          <circle class="core" r="0.75"/>
+          <path class="spike" style="--k:0.46" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="0.75"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-17.7" y="-3.0">قمر</text>
         </g>
         <g class="star" style="--i:5" data-word="«سوا»" transform="translate(151.8 246.3)" tabindex="0" role="button" aria-label="نجمة 6">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
-          <circle class="core" r="1.5"/>
+          <path class="spike" style="--k:0.93" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="1.5"/>
           <circle class="hit" r="15"/>
           <text class="w" x="-0.4" y="-15.0">سوا</text>
         </g>
         <g class="star" style="--i:6" data-word="«أمان»" transform="translate(86.3 176.8)" tabindex="0" role="button" aria-label="نجمة 7">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
-          <circle class="core" r="0.9"/>
+          <path class="spike" style="--k:0.56" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="0.9"/>
           <circle class="hit" r="15"/>
           <text class="w" x="17.7" y="-2.9">أمان</text>
         </g>
         <g class="star bright" style="--i:7" data-word="«دايمًا»" transform="translate(54.2 121.5)" tabindex="0" role="button" aria-label="نجمة 8">
           <circle class="halo" r="10" fill="url(#glowGold)"/>
-          <circle class="core" r="1.7"/>
+          <path class="spike" style="--k:1.05" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="1.7"/>
           <circle class="hit" r="15"/>
           <text class="w" x="18.1" y="9.8">دايمًا</text>
         </g>
         <g class="star" style="--i:8" transform="translate(85.9 75.6)">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
-          <circle class="core" r="1.0"/>
+          <path class="spike" style="--k:0.62" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="1.0"/>
           <circle class="hit" r="15"/>
         </g>
         <g class="star" style="--i:9" transform="translate(137.1 92.3)">
           <circle class="halo" r="5.5" fill="url(#glowGold)"/>
-          <circle class="core" r="0.8"/>
+          <path class="spike" style="--k:0.5" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="0.8"/>
           <circle class="hit" r="15"/>
         </g>
         <g class="star deco" style="--i:9.4" transform="translate(197.0 138.0)" aria-hidden="true">
-          <circle class="core" r="0.7"/>
+          <path class="spike" style="--k:0.45" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="0.7"/>
         </g>
         <g class="star deco" style="--i:9.4" transform="translate(104.0 132.0)" aria-hidden="true">
-          <circle class="core" r="0.7"/>
+          <path class="spike" style="--k:0.45" d="M0 -9 Q0.8 -0.8 9 0 Q0.8 0.8 0 9 Q-0.8 0.8 -9 0 Q-0.8 -0.8 0 -9Z"/><circle class="core" r="0.7"/>
         </g>
       </svg>
     </div>
@@ -1273,23 +1285,8 @@ function buildStars() {
       warm: Math.random() < 0.36
     });
   }
-  // مجرّة حلزونية أعلى الشاشة: نواة ذهبية + ٣ أذرع نجوم بتلف ببطء
-  const gx = W * 0.5, gy = H * 0.205, gr = Math.min(W * 0.47, H * 0.31);
-  const ARMS = 3, PER = 320;
-  for (let i = 0; i < PER; i++) {
-    const arm = i % ARMS;
-    const t = Math.pow(Math.random(), 0.55);
-    stars.push({
-      gal: true, gx, gy, t,
-      ang: (arm * 2 * Math.PI) / ARMS + t * 3.9 + (Math.random() - 0.5) * 0.55,
-      gr: gr * (0.9 + Math.random() * 0.2),
-      r: 0.34 + Math.random() * 0.34 + (1 - t) * 0.22,
-      a: (0.22 + Math.random() * 0.45) * (1 - t * 0.42),
-      ph: Math.random() * 6.283, sp: 0.3 + Math.random() * 0.6,
-      warm: Math.random() < 0.78
-    });
-  }
-  stars.push({ gal: true, core: true, gx, gy, t: 0, ang: 0, gr: 0, r: 2.2, a: 0.85, ph: 0, sp: 0.25, warm: true });
+  // مجرّة حلزونية: بترسم مرة واحدة على كانفس لوحدها بعدين بتلف كصورة (كثافة عالية وخفيفة)
+  buildGalaxy();
 
   // ٥ نجوم ألمع بس، بهالة ناعمة
   const flares = [
@@ -1300,6 +1297,85 @@ function buildStars() {
     flare: true, x: W * fx, y: H * fy, z: 1, r: 1.05 + (i % 2) * 0.12,
     a: fa, ph: i * 1.7, sp: 0.16 + i * 0.03, dr: 0.1, warm: i % 3 !== 1
   }));
+}
+
+
+let galCv = null, galR = 0, galX = 0, galY = 0;
+function buildGalaxy() {
+  galR = Math.min(W * 0.285, H * 0.14);
+  galX = W * 0.5;
+  galY = H * 0.125;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const S = Math.max(440, Math.min(760, Math.round(galR * 2 * dpr)));
+  const c = S / 2, R = c * 0.94;
+  galCv = document.createElement('canvas');
+  galCv.width = S; galCv.height = S;
+  const g = galCv.getContext('2d');
+  const U = S / 620;
+
+  // هالة خارجية واسعة
+  const halo = g.createRadialGradient(c, c, 0, c, c, c);
+  halo.addColorStop(0, 'rgba(255,228,182,.34)');
+  halo.addColorStop(.16, 'rgba(240,200,150,.20)');
+  halo.addColorStop(.42, 'rgba(180,140,105,.10)');
+  halo.addColorStop(.72, 'rgba(130,105,90,.04)');
+  halo.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = halo; g.beginPath(); g.arc(c, c, c, 0, 6.2832); g.fill();
+
+  const dot = (x, y, a, warm, sz) => {
+    g.fillStyle = warm ? 'rgba(255,232,196,' + a.toFixed(3) + ')'
+                       : 'rgba(226,236,255,' + (a * 0.8).toFixed(3) + ')';
+    g.fillRect(x - sz, y - sz, sz * 2, sz * 2);
+  };
+
+  // ١) قرص حبيبي مالي المساحة (ده اللي بيدّي الشكل المجرّي مش خطوط)
+  const ND = Math.round(40000 * U);
+  for (let i = 0; i < ND; i++) {
+    const rr = R * Math.pow(Math.random(), 1.35) * (0.96 + Math.random() * 0.06);
+    const an = Math.random() * 6.2832;
+    const fall = 1 - (rr / R) * 0.6;
+    const a = (0.10 + Math.random() * 0.50) * fall;
+    dot(c + Math.cos(an) * rr, c + Math.sin(an) * rr, a,
+        Math.random() < 0.6, (0.28 + Math.random() * 0.55) * U);
+  }
+
+  // ٢) ٣ أذرع عريضة فوق القرص
+  const ARMS = 3, NA = Math.round(26000 * U);
+  for (let i = 0; i < NA; i++) {
+    const arm = i % ARMS;
+    const tt = Math.pow(Math.random(), 0.55);
+    const sp = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+    const ang = arm * (2 * Math.PI / ARMS) + tt * 6.6 + sp * (0.24 + 0.58 * tt);
+    const rr = R * (0.05 + 0.95 * tt) * (1 + (Math.random() - 0.5) * 0.08);
+    const near = 1 - tt;
+    const a = (0.10 + Math.random() * 0.50) * (0.72 + 0.28 * near);
+    dot(c + Math.cos(ang) * rr, c + Math.sin(ang) * rr, a,
+        Math.random() < 0.55 + 0.35 * near,
+        (0.30 + Math.random() * 0.6 + near * 0.42) * U);
+  }
+
+  // ٣) نواة ساطعة
+  const core = g.createRadialGradient(c, c, 0, c, c, R * 0.42);
+  core.addColorStop(0, 'rgba(255,255,253,1)');
+  core.addColorStop(.12, 'rgba(255,250,234,.98)');
+  core.addColorStop(.28, 'rgba(255,238,202,.78)');
+  core.addColorStop(.50, 'rgba(255,216,164,.38)');
+  core.addColorStop(.75, 'rgba(236,176,116,.13)');
+  core.addColorStop(1, 'rgba(200,140,90,0)');
+  g.fillStyle = core; g.beginPath(); g.arc(c, c, R * 0.42, 0, 6.2832); g.fill();
+  const hot = g.createRadialGradient(c, c, 0, c, c, R * 0.21);
+  hot.addColorStop(0, 'rgba(255,255,253,1)');
+  hot.addColorStop(.42, 'rgba(255,249,232,.70)');
+  hot.addColorStop(1, 'rgba(255,232,190,0)');
+  g.fillStyle = hot; g.beginPath(); g.arc(c, c, R * 0.11, 0, 6.2832); g.fill();
+
+  // ٤) حبيبات كثيفة في القلب
+  for (let i = 0; i < Math.round(5200 * U); i++) {
+    const rr = R * 0.19 * Math.sqrt(Math.random());
+    const an = Math.random() * 6.2832;
+    dot(c + Math.cos(an) * rr, c + Math.sin(an) * rr,
+        0.25 + Math.random() * 0.65, true, (0.32 + Math.random() * 0.7) * U);
+  }
 }
 
 function resize() {
@@ -1320,7 +1396,18 @@ function draw(t) {
   P.y += (P.ty - P.y) * 0.055;
   scrollPhase += (scrollTarget - scrollPhase) * 0.05;
   const shiftY = -scrollPhase * 26;
-  const gSpin = time * 0.012;   // دورة كاملة ~٨ دقايق
+  const gSpin = time * 0.018;   // دورة كاملة ~٦ دقايق
+  if (galCv) {
+    const gA = (current === 4 ? 0.55 : current === 6 ? 0.5 : current === 5 ? 0.62
+              : current === 3 ? 0.8 : current === 2 ? 0.85 : 1);
+    ctx.save();
+    ctx.globalAlpha = gA;
+    ctx.translate(galX, galY);
+    ctx.rotate(gSpin * 0.55);
+    ctx.scale(1, 0.94);
+    ctx.drawImage(galCv, -galR, -galR, galR * 2, galR * 2);
+    ctx.restore();
+  }
   for (const s of stars) {
     if (s.gal) {
       const tw = 0.84 + 0.16 * Math.sin(time * s.sp + s.ph);
